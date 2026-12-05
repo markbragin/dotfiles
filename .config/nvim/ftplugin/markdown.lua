@@ -1,10 +1,10 @@
 vim.api.nvim_create_autocmd("FileType", {
   pattern = { "markdown" },
-  command = "setlocal spelllang=en,ru | setlocal spell",
+  command = "setlocal spelllang=en | setlocal spell",
 })
 
 if vim.g.markdown_conceal_state == nil then
-  vim.g.markdown_conceal_state = 1
+  vim.g.markdown_conceal_state = 0
 end
 
 vim.api.nvim_create_user_command('ToggleConceal', function()

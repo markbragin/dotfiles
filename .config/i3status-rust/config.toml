@@ -27,7 +27,7 @@ icons = "material-nf"
 
 [[block]]
 block = "custom"
-command = "echo ✇ $(sensors | grep -i'fan.*rpm' | head -n1 | awk '{ print $2; }') RPM"
+command = "echo ✇ $(sensors | grep -i 'fan.*rpm' | head -n1 | awk '{ print $2; }') RPM"
 
 [[block]]
 block = "temperature"

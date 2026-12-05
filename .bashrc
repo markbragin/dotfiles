@@ -100,7 +100,9 @@ bind 'set completion-ignore-case on'
 export QT_QPA_PLATFORMTHEME="xdgdesktopportal"
 export QT_QPA_PLATFORM="wayland;xcb"
 
-export PATH="$PATH:~/.local/bin"
+if [ -n "$WAYLAND_DISPLAY" ]; then
+    export SWAYSOCK=$(find /run/user/$(id -u) -type s -name "sway-ipc.*.sock" 2>/dev/null | head -n 1)
+fi
 
 . ~/.bashrc_local
 

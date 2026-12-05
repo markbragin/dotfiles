@@ -38,6 +38,7 @@ return {
         vim.keymap.del('x', 'gra')
         vim.keymap.del('n', 'grr')
         vim.keymap.del('n', 'grn')
+        vim.keymap.del('n', 'grx')
         def_mappings = false
       end
     end
@@ -128,22 +129,22 @@ return {
       },
     })
 
-    vim.lsp.config("cmake", {
-      capabilities = capabilities,
-      on_attach = on_attach,
-      settings = {
-        cmd = {
-          "cmake-language-server",
-        },
-        filetypes = {
-          "cmake",
-        },
-        init_options = {
-          buildDirectory = "build",
-        },
-        single_file_support = true,
-      },
-    })
+    -- vim.lsp.config("cmake", {
+    --   capabilities = capabilities,
+    --   on_attach = on_attach,
+    --   settings = {
+    --     cmd = {
+    --       "cmake-language-server",
+    --     },
+    --     filetypes = {
+    --       "cmake",
+    --     },
+    --     init_options = {
+    --       buildDirectory = "build",
+    --     },
+    --     single_file_support = true,
+    --   },
+    -- })
 
     vim.lsp.config("kotlin_lsp", {
       capabilities = capabilities,

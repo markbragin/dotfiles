@@ -1,11 +1,8 @@
 return {
-  "epwalsh/obsidian.nvim",
+  "obsidian-nvim/obsidian.nvim",
   version = "*",  -- recommended, use latest release instead of latest commit
   lazy = true,
   ft = "markdown",
-  dependencies = {
-    "nvim-lua/plenary.nvim", -- Required.
-  },
   opts = {
     workspaces = {
       {
@@ -17,23 +14,20 @@ return {
         path = "~/pnotes",
       },
     },
+    legacy_commands = false,
     ui = {
-      enable = true,
-      checkboxes = {
-        -- NOTE: the 'char' value has to be a single character, and the highlight groups are defined below.
-        [" "] = { char = "󰄱", hl_group = "ObsidianTodo" },
-        ["x"] = { char = "", hl_group = "ObsidianDone" },
-        [">"] = { char = "", hl_group = "ObsidianRightArrow" },
-        ["~"] = { char = "󰰱", hl_group = "ObsidianTilde" },
-        ["!"] = { char = "", hl_group = "ObsidianImportant" },
-      },
+      enable = false,
+    },
+    checkbox = {
+      enabled = true,
+      order = { " ", "x", ">", "~", "!" },
     },
     daily_notes = {
       -- Optional, if you keep daily notes in a separate directory.
       folder = "daily",
     },
     attachments = {
-      img_folder = "attachments",  -- This is the default
+      folder = "attachments",  -- This is the default
     },
   },
 }

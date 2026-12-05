@@ -51,6 +51,7 @@ return {
     vim.keymap.set('n', '<leader>fb', "<cmd>Telescope file_browser<CR>", {})
     vim.keymap.set('n', '<leader>fB', "<cmd>Telescope file_browser path=%:p:h<CR>", {})
     vim.keymap.set('n', '<leader>tl', "<cmd>Telescope ToggleLSP<CR>", {})
+    vim.keymap.set('n', '<leader>fo', "<cmd>Obsidian<CR>", {})
 
     -- require('telescope').load_extension('fzf')
     require('telescope').load_extension('fzy_native')

@@ -1,2 +1,1 @@
-[general]
-import = [ "~/.config/alacritty/catppuccin-mocha.toml" ]
+/home/delbik/.config/alacritty/dark-theme.toml

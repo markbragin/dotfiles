@@ -14,7 +14,6 @@ return {
         "lua_ls",
         "clangd",
         "pyright",
-        "cmake",
       },
       -- auto-install configured servers (with lspconfig)
       -- automatic_enable = true, -- not the same as ensure_installed
