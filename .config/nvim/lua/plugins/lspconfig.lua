@@ -13,23 +13,25 @@ return {
     local on_attach = function(_, bufnr)
       -- Mappings.
       -- See `:help vim.lsp.*` for documentation on any of the below functions
-      local bufopts = { noremap = true, silent = true, buffer = bufnr }
-      vim.keymap.set('n', 'H', vim.diagnostic.open_float, bufopts)
-      vim.keymap.set('n', '[d', function() vim.diagnostic.jump({ count = -1, float = true }) end, bufopts)
-      vim.keymap.set('n', ']d', function() vim.diagnostic.jump({ count = 1, float = true }) end, bufopts)
-      vim.keymap.set('n', 'H', vim.diagnostic.open_float, bufopts)
-      vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, bufopts)
+      local map = function(lhs, rhs, desc)
+        vim.keymap.set('n', lhs, rhs, { silent = true, buffer = bufnr, desc = desc })
+      end
 
-      vim.keymap.set('n', 'gs', function() return vim.lsp.buf.signature_help({ border = "rounded" }) end, bufopts)
-      vim.keymap.set('n', 'gD', vim.lsp.buf.declaration, bufopts)
-      vim.keymap.set('n', 'gd', vim.lsp.buf.definition, bufopts)
-      vim.keymap.set('n', 'K', function() return vim.lsp.buf.hover({ border = "rounded" }) end, bufopts)
-      vim.keymap.set('n', 'gi', vim.lsp.buf.implementation, bufopts)
-      vim.keymap.set('n', '<space>D', vim.lsp.buf.type_definition, bufopts)
-      vim.keymap.set('n', '<space>rn', vim.lsp.buf.rename, bufopts)
-      vim.keymap.set('n', '<leader>ca', vim.lsp.buf.code_action, bufopts)
-      vim.keymap.set('n', 'gr', vim.lsp.buf.references, bufopts)
-      vim.keymap.set('n', '<space>f', function() vim.lsp.buf.format { async = true } end, bufopts)
+      map('H', vim.diagnostic.open_float, 'Diagnostic float')
+      map('[d', function() vim.diagnostic.jump({ count = -1, float = true }) end, 'Prev diagnostic')
+      map(']d', function() vim.diagnostic.jump({ count = 1, float = true }) end, 'Next diagnostic')
+      map('<leader>q', vim.diagnostic.setloclist, 'Diagnostics to loclist')
+
+      map('gs', function() vim.lsp.buf.signature_help({ border = "rounded" }) end, 'Signature help')
+      map('gD', vim.lsp.buf.declaration, 'Go to declaration')
+      map('gd', vim.lsp.buf.definition, 'Go to definition')
+      map('K', function() vim.lsp.buf.hover({ border = "rounded" }) end, 'Hover')
+      map('gi', vim.lsp.buf.implementation, 'Go to implementation')
+      map('<space>D', vim.lsp.buf.type_definition, 'Go to type definition')
+      map('<space>rn', vim.lsp.buf.rename, 'Rename symbol')
+      map('<leader>ca', vim.lsp.buf.code_action, 'Code action')
+      map('gr', vim.lsp.buf.references, 'References')
+      map('<space>f', function() vim.lsp.buf.format({ async = true }) end, 'Format buffer')
 
       if def_mappings then
         vim.keymap.del('n', 'grt')
