@@ -11,5 +11,5 @@ if [[ "${check_changes}" -eq 0 ]]; then
 fi
 
 git add -A
-git commit -m "$(hostname): Last sync: $(date +"%d-%m-%Y %H:%M:%S")"
+git commit -m "$(uname -n): Last sync: $(date +"%d-%m-%Y %H:%M:%S")"
 git push
